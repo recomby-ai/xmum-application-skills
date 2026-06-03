@@ -26,6 +26,104 @@ This repository can be used as a Codex plugin. The plugin manifest lives at:
 
 The manifest points Codex at the skill directories under `skills/`. A local personal marketplace can reference this repository or a local checkout as `xmum-application-advisor`.
 
+## Quick Start
+
+### Option 1: Install The Skills Directly
+
+In Codex, use the skill installer with the skill paths under this repository:
+
+```bash
+python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo recomby-ai/xmum-application-skills \
+  --path \
+    skills/xmum-background-evaluator \
+    skills/xmum-region-strategist \
+    skills/xmum-application-materials \
+    skills/xmum-statement-writer \
+    skills/xmum-research-advisor \
+    skills/xmum-application-cv-builder \
+    skills/xmum-application-workspace-manager
+```
+
+Restart Codex or start a new thread after installation so the new skills are visible.
+
+### Option 2: Use As A Local Codex Plugin
+
+Clone the repository into the default local plugin source path:
+
+```bash
+mkdir -p ~/plugins
+git clone https://github.com/recomby-ai/xmum-application-skills.git \
+  ~/plugins/xmum-application-advisor
+```
+
+Create or update `~/.agents/plugins/marketplace.json` with a personal marketplace entry. If the file already exists, append the `xmum-application-advisor` entry to the existing `plugins` array instead of replacing other plugins:
+
+```json
+{
+  "name": "personal",
+  "interface": {
+    "displayName": "Personal"
+  },
+  "plugins": [
+    {
+      "name": "xmum-application-advisor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/xmum-application-advisor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education"
+    }
+  ]
+}
+```
+
+Then install the plugin from the personal marketplace:
+
+```bash
+codex plugin add xmum-application-advisor@personal
+```
+
+Start a new Codex thread after installing or updating the plugin.
+
+### Start A Private Application Workspace
+
+Do not put a real applicant profile in this public repository. Create a private working folder and copy the templates there:
+
+```bash
+mkdir -p ~/Documents/xmum-application-workspace
+cp ~/plugins/xmum-application-advisor/assets/templates/AGENTS.md \
+  ~/Documents/xmum-application-workspace/AGENTS.md
+cp ~/plugins/xmum-application-advisor/assets/templates/application-profile.md \
+  ~/Documents/xmum-application-workspace/application-profile.md
+cp ~/plugins/xmum-application-advisor/assets/templates/application-tracker.md \
+  ~/Documents/xmum-application-workspace/application-tracker.md
+```
+
+Open Codex in that private folder. The workspace files then become the shared state for the application process.
+
+### Example Prompts
+
+```text
+Use xmum-application-workspace-manager to initialize my application workspace.
+```
+
+```text
+Use xmum-background-evaluator to evaluate my current profile from application-profile.md.
+```
+
+```text
+Use xmum-application-cv-builder to draft a general English CV for a taught master's application.
+```
+
+```text
+Use xmum-region-strategist to build a reach/match/safety school list and update application-tracker.md.
+```
+
 ## Workspace Files
 
 The plugin workflow is designed to coordinate with:
