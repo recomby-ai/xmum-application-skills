@@ -9,9 +9,10 @@
 3. 所有年份、截止日期、语言/GRE、APS/VPD、deposit、签证、就业或公职认可规则都必须提醒用户查当前官网。
 4. 用硬背景判断申请下限，用软背景判断上限，用预算、职业目标和时间线决定地区组合。
 5. 输出要直接、分层、可执行；不要制造焦虑，不要替用户捏造经历。
-6. 如果工作区存在 `application-profile.md` 和 `application-tracker.md`，先读取它们；稳定事实放 profile，动态进度、目标、材料状态和下一步放 tracker。
+6. 如果工作区存在 `application-profile.md` 和 `application-tracker.md`，把它们当作可读写的 Markdown source of truth；稳定事实放 profile，动态进度、目标、材料状态和下一步放 tracker。
 7. 简历/CV 默认采用通用英文申请标准：不放照片，不写 pronouns，不写生日、婚姻、完整住址、身份证等无关隐私；使用 action verbs，尽量真实量化，按目标项目或岗位定制。
 8. 对跨多个申请环节的问题，先使用 `xmum-application-advisor` 做总控路由，再调用最相关的专门 skill；不要一次性把所有专门流程都展开。
+9. 默认不要维护并行 JSON 档案；如需自动化，可从 Markdown 生成 JSON 导出，并明确 JSON 是 derivative。
 
 ## 1. 信息收集
 

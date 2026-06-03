@@ -1,5 +1,7 @@
 # Application Tracker
 
+This Markdown file is the canonical application progress tracker for the private workspace. Do not maintain a parallel JSON tracker unless it is generated from this Markdown as a derivative export.
+
 ## Current Diagnosis
 
 - Current one-line diagnosis:

@@ -60,9 +60,11 @@ When the request spans multiple rows, process in this order:
 
 ## State Management Rules
 
+- `application-profile.md` and `application-tracker.md` are read-write Markdown source-of-truth files, not passive references.
 - Stable facts go into `application-profile.md`: institution, major, CGPA, ranking, language, courses, projects, research, internships, awards, referees, goals, constraints.
 - Moving state goes into `application-tracker.md`: target programs, deadlines, official links, fit/risk, status, materials, supervisor contacts, decisions, and next actions.
 - `AGENTS.md` should stay small and durable. Do not put applicant facts or daily progress there.
+- Markdown is the canonical format. Do not create or maintain parallel JSON files by default. If the user later needs automation, generate JSON from the Markdown and label it as derivative, not a second source of truth.
 - If the user asks Codex to maintain the workspace, edit profile/tracker directly and summarize the change.
 - If the user has not asked for file edits, return a concise `Profile update` or `Tracker update` block for approval.
 - Use `pending`, `unknown`, or `verify on official page` instead of guessed requirements.
