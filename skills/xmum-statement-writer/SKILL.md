@@ -9,6 +9,12 @@ description: "Use when drafting, rewriting, or reviewing XMUM graduate applicati
 
 Use this skill for PS, SOP, motivation letter, CV, and recommendation-note work. The main principle is evidence-based fit: connect concrete past preparation to specific future program features.
 
+## Shared Application Workspace
+
+Before substantial writing work, check the current workspace for `application-profile.md` and `application-tracker.md`. If present, read them first, reconcile them with the latest user message, and treat them as the current source of truth.
+
+Use `application-profile.md` for stable evidence such as courses, CGPA, projects, research, internships, awards, and referees. Use `application-tracker.md` for target programs, official links, deadlines, document status, and next actions. If the writing reveals a missing fact or a changed target, update or propose updates to the relevant file.
+
 ## PS vs SOP vs Motivation Letter
 
 - Personal Statement: emphasizes the applicant as a person, intellectual path, undergraduate motivation, community contribution, and fit.

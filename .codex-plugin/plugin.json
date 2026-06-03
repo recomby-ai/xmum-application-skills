@@ -1,0 +1,37 @@
+{
+  "name": "xmum-application-advisor",
+  "version": "0.1.0",
+  "description": "Graduate application advisor plugin for XMUM applicants, with profile, tracker, materials, strategy, statements, research, and CV workflows.",
+  "author": {
+    "name": "Recomby AI",
+    "url": "https://github.com/recomby-ai"
+  },
+  "repository": "https://github.com/recomby-ai/xmum-application-skills",
+  "license": "MIT",
+  "keywords": [
+    "xmum",
+    "graduate-application",
+    "cv",
+    "sop",
+    "materials",
+    "research"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "XMUM Application Advisor",
+    "shortDescription": "Plan XMUM graduate applications with profile-aware skills.",
+    "longDescription": "XMUM Application Advisor coordinates applicant background evaluation, regional strategy, official materials, statements, research planning, and English application CV drafting around a persistent profile and tracker.",
+    "developerName": "Recomby AI",
+    "category": "Education",
+    "capabilities": [
+      "Write",
+      "Research",
+      "Analysis"
+    ],
+    "defaultPrompt": [
+      "Evaluate my current application profile.",
+      "Build my application tracker.",
+      "Draft a targeted English application CV."
+    ]
+  }
+}
