@@ -8,10 +8,12 @@
 
 ## Source Of Truth
 
+- Treat `application-profile.md` and `application-tracker.md` as read-write Markdown source-of-truth files for the private application workspace.
 - Read `application-profile.md` before evaluating competitiveness, writing materials, or recommending strategy.
 - Read `application-tracker.md` before discussing targets, deadlines, materials, risks, or next actions.
 - Treat the latest user message as authoritative when it corrects the files, then update or propose updates to the relevant file.
 - Do not rely on chat memory when the profile or tracker gives a more specific current fact.
+- Keep Markdown as the canonical format. Do not create or maintain parallel `application-profile.json` or `application-tracker.json` files by default; if a machine-readable export is needed later, generate it from the Markdown and mark it as derivative.
 
 ## Accuracy And Privacy
 
@@ -31,3 +33,4 @@
 - Put stable facts in `application-profile.md`.
 - Put moving decisions, target lists, material states, deadlines, risks, and next actions in `application-tracker.md`.
 - After a major evaluation or draft, either update the relevant file if asked to maintain the workspace, or return a concise "Tracker update" block for review.
+- Use structured Markdown headings, bullet fields, and tables rather than free-form diary notes.

@@ -52,5 +52,7 @@
 
 ## Notes
 
+- This Markdown file is the canonical applicant profile for the private workspace.
 - Facts here should be stable and verified.
 - Move deadlines, target status, and next actions to `application-tracker.md`.
+- Do not maintain a parallel JSON profile unless it is generated from this Markdown as a derivative export.

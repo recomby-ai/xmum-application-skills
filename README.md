@@ -135,8 +135,10 @@ Use xmum-region-strategist to build a reach/match/safety school list and update 
 The plugin workflow is designed to coordinate with:
 
 - `AGENTS.md`: durable rules for how Codex should act as the applicant's graduate application advisor.
-- `application-profile.md`: stable applicant facts such as institution, major, CGPA, language status, projects, research, internships, awards, referees, and goals.
-- `application-tracker.md`: moving application state such as target programs, official links, material status, supervisor contacts, risks, decisions, and next actions.
+- `application-profile.md`: read-write Markdown source of truth for stable applicant facts such as institution, major, CGPA, language status, projects, research, internships, awards, referees, and goals.
+- `application-tracker.md`: read-write Markdown source of truth for moving application state such as target programs, official links, material status, supervisor contacts, risks, decisions, and next actions.
+
+Keep `application-profile.md` and `application-tracker.md` as the canonical files. Do not maintain parallel JSON files by default. If a machine-readable export is needed later, generate JSON from the Markdown and treat it as a derivative export rather than a second source of truth.
 
 Generic templates are stored under:
 

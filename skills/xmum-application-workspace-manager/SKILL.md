@@ -19,6 +19,8 @@ Use this skill to coordinate persistent application state across the XMUM applic
 - `application-profile.md`: school, major, CGPA, ranking, language, projects, research, internships, awards, referees, career goals, constraints.
 - `application-tracker.md`: target programs, fit/risk, official links, application status, material status, supervisor contacts, decision log, next actions.
 
+The profile and tracker are read-write Markdown files and should be treated as the canonical source of truth for the private application workspace. Do not create or maintain parallel JSON files by default. If a JSON export is needed for automation, generate it from the Markdown and mark it as derivative.
+
 Do not store secrets, passport details, full IDs, private referee contact details, or sensitive personal stories unless the user explicitly asks for a private working draft.
 
 ## Setup Workflow
@@ -34,6 +36,7 @@ Do not store secrets, passport details, full IDs, private referee contact detail
 - Latest explicit user correction beats older file content.
 - Stable facts go in `application-profile.md`.
 - Program choices, official links, application rounds, material status, and next actions go in `application-tracker.md`.
+- Use structured Markdown headings, bullet fields, and tables so the files are easy for both humans and Codex to maintain.
 - If a fact is uncertain, write `verify` or `pending`, not a guessed value.
 - For external requirements, verify official pages before writing a definitive rule into the tracker.
 - Preserve the user's wording for personal preferences where possible.
