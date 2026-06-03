@@ -11,6 +11,12 @@ Use this skill when an XMUM applicant needs a practical document checklist, appl
 
 Requirements and university systems change. Always verify current target-program pages and current XMUM office processes before sending requests or submitting applications.
 
+## Shared Application Workspace
+
+Before substantial materials work, check the current workspace for `application-profile.md` and `application-tracker.md`. If present, read them first, reconcile them with the latest user message, and treat them as the current source of truth.
+
+Put stable applicant facts in `application-profile.md`. Put moving items such as material status, owners, deadlines, official links, target-program notes, and next actions in `application-tracker.md`. If the user asked Codex to maintain the workspace, update those files after meaningful decisions; otherwise return a concise update block for review.
+
 ## Core Documents
 
 Build the application folder around:

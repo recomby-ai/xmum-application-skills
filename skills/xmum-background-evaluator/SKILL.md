@@ -11,6 +11,12 @@ Use this skill to turn an XMUM applicant profile into a clear graduate-applicati
 
 Admissions rules change. Treat all numeric ranges as planning heuristics and verify current program pages before final recommendations.
 
+## Shared Application Workspace
+
+Before substantial evaluation work, check the current workspace for `application-profile.md` and `application-tracker.md`. If present, read them first, reconcile them with the latest user message, and treat them as the current source of truth.
+
+Use `application-profile.md` for stable facts such as major, CGPA, ranking, language, projects, research, internships, awards, and constraints. Use `application-tracker.md` for current target programs, fit/risk, official links, missing materials, decisions, and next actions. If the evaluation changes a diagnosis or priority, update or propose updates to the tracker.
+
 ## Privacy and Accuracy
 
 - Do not expose names, matric numbers, private emails, referee contact details, passport data, or specific personal stories.

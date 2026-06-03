@@ -11,6 +11,12 @@ Use this skill to build an XMUM applicant's regional school-list strategy. Treat
 
 Always verify current program pages, because deadlines, language waivers, GRE rules, deposits, APS/VPD procedures, visa rules, and employment-recognition rules change.
 
+## Shared Application Workspace
+
+Before substantial strategy work, check the current workspace for `application-profile.md` and `application-tracker.md`. If present, read them first, reconcile them with the latest user message, and treat them as the current source of truth.
+
+Use `application-profile.md` for stable background and constraints. Use `application-tracker.md` for target lists, reach/match/safety status, official links, deadline/deposit risks, decisions, and next actions. If a recommendation changes the school list or risk tier, update or propose updates to the tracker.
+
 ## Global Strategy
 
 - Start from the applicant's career direction: civil service/state-owned enterprise, private sector, overseas employment, research/PhD, or uncertain.

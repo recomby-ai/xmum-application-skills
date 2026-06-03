@@ -9,6 +9,12 @@ description: "Use when advising XMUM applicants on authentic research experience
 
 Use this skill for research-background planning and MPhil/PhD-style applications. It helps the applicant choose authentic, verifiable research work over paid packaging or inflated credentials.
 
+## Shared Application Workspace
+
+Before substantial research-advising work, check the current workspace for `application-profile.md` and `application-tracker.md`. If present, read them first, reconcile them with the latest user message, and treat them as the current source of truth.
+
+Use `application-profile.md` for stable research evidence, methods, supervisors, outputs, projects, and recommendation options. Use `application-tracker.md` for supervisor lists, target programs, proposal status, contact dates, replies, risks, and next actions. If a supervisor or research direction is added, update or propose updates to the tracker.
+
 ## Paid Research Red Flags
 
 Warn the applicant when a "research product" has these signs:
