@@ -1,0 +1,8 @@
+.DS_Store
+.env
+work/
+*.zip
+*.pdf
+*.docx
+*.pptx
+*.xlsx
