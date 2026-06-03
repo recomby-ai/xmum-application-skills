@@ -1,0 +1,93 @@
+---
+name: xmum-application-advisor
+description: "Use as the main entrypoint for XMUM graduate application advising when the user asks to continue, plan, review, or coordinate an application across profile, tracker, school strategy, materials, CV, statements, recommendations, research, MPhil, or PhD workflows."
+---
+
+# XMUM Application Advisor
+
+## Purpose
+
+Use this skill as the thin orchestrator for the XMUM application plugin. It connects:
+
+- `AGENTS.md`: durable working rules.
+- `application-profile.md`: stable applicant facts.
+- `application-tracker.md`: changing application state.
+- Specialist XMUM skills for evaluation, strategy, materials, CV, statements, and research.
+
+Do not duplicate every specialist workflow here. Route to the smallest relevant specialist skill after reading the current workspace state.
+
+## Core Principle
+
+The advisor is the front desk and case manager. Specialist skills do the deep work.
+
+- Use this skill when the user says things like `继续申请`, `帮我规划`, `现在什么状态`, `下一步做什么`, `整体评估`, `申请专家模式`, or asks a mixed question spanning multiple application areas.
+- Use a specialist skill directly when the request is narrow, such as only rewriting a CV bullet or only drafting a professor email.
+- If the user explicitly invokes a specialist skill, follow that skill and still read profile/tracker when available.
+
+## Startup Checklist
+
+1. Check whether the current workspace contains:
+   - `AGENTS.md`
+   - `application-profile.md`
+   - `application-tracker.md`
+2. If profile/tracker files exist, read them before giving application advice.
+3. If they are missing and the user wants ongoing application support, use `xmum-application-workspace-manager` to create or propose them.
+4. Reconcile the files with the latest user message. The newest explicit user correction wins.
+5. Never write private applicant facts into a public plugin repository. Real applicant state belongs in a private application workspace.
+
+## Routing Table
+
+| User Need | Use |
+|---|---|
+| First setup, missing files, stale tracker, profile cleanup | `xmum-application-workspace-manager` |
+| Competitiveness, GPA/profile diagnosis, hard/soft background, gaps | `xmum-background-evaluator` |
+| Region choice, school list, reach/match/safety, deposit/budget timing | `xmum-region-strategist` |
+| Transcript, completion letter, EMI proof, ranking proof, recommendation logistics, document timeline | `xmum-application-materials` |
+| English CV/resume for applications, internships, jobs, scholarships | `xmum-application-cv-builder` |
+| PS, SOP, motivation letter, CV bullets, recommender briefing notes | `xmum-statement-writer` |
+| Research experience, paid research risk, MPhil/PhD fit, supervisor matching, proposal, cold email | `xmum-research-advisor` |
+
+When the request spans multiple rows, process in this order:
+
+1. Workspace state.
+2. Background diagnosis.
+3. Target/region strategy.
+4. Materials and timeline.
+5. CV.
+6. Statements and recommendations.
+7. Research/supervisor work.
+8. Tracker update and next actions.
+
+## State Management Rules
+
+- Stable facts go into `application-profile.md`: institution, major, CGPA, ranking, language, courses, projects, research, internships, awards, referees, goals, constraints.
+- Moving state goes into `application-tracker.md`: target programs, deadlines, official links, fit/risk, status, materials, supervisor contacts, decisions, and next actions.
+- `AGENTS.md` should stay small and durable. Do not put applicant facts or daily progress there.
+- If the user asks Codex to maintain the workspace, edit profile/tracker directly and summarize the change.
+- If the user has not asked for file edits, return a concise `Profile update` or `Tracker update` block for approval.
+- Use `pending`, `unknown`, or `verify on official page` instead of guessed requirements.
+
+## Official Verification
+
+For current external requirements, verify official pages before definitive advice on:
+
+- deadlines and rounds
+- application fees and deposits
+- language waivers and test score rules
+- GRE/GMAT rules
+- document upload formats
+- recommendation requirements
+- APS/VPD/uni-assist/course-credit requirements
+- supervisor application rules
+
+If official verification is not done in the current turn, mark recommendations as planning guidance, not confirmed requirements.
+
+## Output Format
+
+Return:
+
+1. `Current state`: what is known from profile/tracker/latest message.
+2. `Route`: which specialist skill(s) are needed and why.
+3. `Answer`: the actual advice, draft, or analysis.
+4. `Profile/tracker update`: exact changes made or proposed.
+5. `Next actions`: the next 3-5 actions, ordered by leverage and deadline.
