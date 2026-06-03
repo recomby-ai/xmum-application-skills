@@ -1,6 +1,6 @@
 ---
 name: xmum-application-advisor
-description: "Use as the main entrypoint for XMUM graduate application advising when the user asks to continue, plan, review, or coordinate an application across profile, tracker, school strategy, materials, CV, statements, recommendations, research, MPhil, or PhD workflows."
+description: "Use as the main entrypoint for XMUM graduate application advising when the user asks to set up a workspace, collect information, continue, plan, review, or coordinate an application across profile, tracker, school strategy, materials, CV, statements, recommendations, research, MPhil, or PhD workflows."
 ---
 
 # XMUM Application Advisor
@@ -15,13 +15,13 @@ Use this skill as the thin orchestrator for the XMUM application plugin. It conn
 - User-provided information in chat, dragged-in files, attached documents, screenshots, file paths, copied program requirements, and existing drafts.
 - Specialist XMUM skills for evaluation, strategy, materials, CV, statements, and research.
 
-Do not duplicate every specialist workflow here. Route to the smallest relevant specialist skill after reading the current workspace state.
+Do not duplicate every specialist workflow here. Create or maintain the workspace files, collect enough information, then route to the smallest relevant specialist skill.
 
 ## Core Principle
 
 The advisor is the front desk and case manager. Specialist skills do the deep work.
 
-- Use this skill when the user says things like `继续申请`, `帮我规划`, `现在什么状态`, `下一步做什么`, `整体评估`, `申请专家模式`, `先收集信息`, `我拖了材料`, or asks a mixed question spanning multiple application areas.
+- Use this skill when the user says things like `新建申请工作区`, `继续申请`, `帮我规划`, `现在什么状态`, `下一步做什么`, `整体评估`, `申请专家模式`, `先收集信息`, `我拖了材料`, or asks a mixed question spanning multiple application areas.
 - Use a specialist skill directly when the request is narrow, such as only rewriting a CV bullet or only drafting a professor email.
 - If the user explicitly invokes a specialist skill, follow that skill and still read profile/tracker when available.
 
@@ -32,10 +32,21 @@ The advisor is the front desk and case manager. Specialist skills do the deep wo
    - `application-profile.md`
    - `application-tracker.md`
 2. If profile/tracker files exist, read them before giving application advice.
-3. If they are missing and the user wants ongoing application support, use `xmum-application-workspace-manager` to create or propose them.
+3. If the files are missing and the user wants ongoing application support, create or propose them from `assets/templates/` when available. If templates are unavailable, create minimal Markdown files with the same section names.
 4. Before evaluation, collect enough information from the user's message and any provided files to populate the two Markdown files.
 5. Reconcile the files with the latest user message. The newest explicit user correction wins.
 6. Never write private applicant facts into a public plugin repository. Real applicant state belongs in a private application workspace.
+
+## Workspace Setup
+
+For a new private application workspace:
+
+1. Create or confirm `AGENTS.md`, `application-profile.md`, and `application-tracker.md`.
+2. Keep `AGENTS.md` for durable rules only.
+3. Put stable applicant facts in `application-profile.md`.
+4. Put moving application state in `application-tracker.md`.
+5. Tell the user they can provide information by typing, pasting notes, dragging documents/screenshots, naming local file paths, or pointing to existing drafts.
+6. Do not create separate intake, evidence, or JSON files by default. Use only profile/tracker unless the user explicitly asks for an evidence log or machine-readable export.
 
 ## Information Collection
 
@@ -73,7 +84,7 @@ Do not create a separate intake file by default. The two Markdown files are enou
 
 | User Need | Use |
 |---|---|
-| First setup, missing files, initial information collection, stale tracker, profile cleanup | `xmum-application-workspace-manager` plus this advisor's collection workflow |
+| First setup, missing files, initial information collection, stale tracker, profile cleanup | this advisor's workspace and collection workflow |
 | Competitiveness, GPA/profile diagnosis, hard/soft background, gaps | `xmum-background-evaluator` |
 | Region choice, school list, reach/match/safety, deposit/budget timing | `xmum-region-strategist` |
 | Transcript, completion letter, EMI proof, ranking proof, recommendation logistics, document timeline | `xmum-application-materials` |
