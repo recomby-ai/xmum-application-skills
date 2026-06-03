@@ -12,6 +12,7 @@ Use this skill as the thin orchestrator for the XMUM application plugin. It conn
 - `AGENTS.md`: durable working rules.
 - `application-profile.md`: stable applicant facts.
 - `application-tracker.md`: changing application state.
+- User-provided information in chat, dragged-in files, attached documents, screenshots, file paths, copied program requirements, and existing drafts.
 - Specialist XMUM skills for evaluation, strategy, materials, CV, statements, and research.
 
 Do not duplicate every specialist workflow here. Route to the smallest relevant specialist skill after reading the current workspace state.
@@ -20,7 +21,7 @@ Do not duplicate every specialist workflow here. Route to the smallest relevant 
 
 The advisor is the front desk and case manager. Specialist skills do the deep work.
 
-- Use this skill when the user says things like `继续申请`, `帮我规划`, `现在什么状态`, `下一步做什么`, `整体评估`, `申请专家模式`, or asks a mixed question spanning multiple application areas.
+- Use this skill when the user says things like `继续申请`, `帮我规划`, `现在什么状态`, `下一步做什么`, `整体评估`, `申请专家模式`, `先收集信息`, `我拖了材料`, or asks a mixed question spanning multiple application areas.
 - Use a specialist skill directly when the request is narrow, such as only rewriting a CV bullet or only drafting a professor email.
 - If the user explicitly invokes a specialist skill, follow that skill and still read profile/tracker when available.
 
@@ -32,14 +33,47 @@ The advisor is the front desk and case manager. Specialist skills do the deep wo
    - `application-tracker.md`
 2. If profile/tracker files exist, read them before giving application advice.
 3. If they are missing and the user wants ongoing application support, use `xmum-application-workspace-manager` to create or propose them.
-4. Reconcile the files with the latest user message. The newest explicit user correction wins.
-5. Never write private applicant facts into a public plugin repository. Real applicant state belongs in a private application workspace.
+4. Before evaluation, collect enough information from the user's message and any provided files to populate the two Markdown files.
+5. Reconcile the files with the latest user message. The newest explicit user correction wins.
+6. Never write private applicant facts into a public plugin repository. Real applicant state belongs in a private application workspace.
+
+## Information Collection
+
+Start with information collection when the profile is empty, thin, stale, or contradicted by the latest user message. Codex can receive information through chat text, pasted notes, dragged-in files, screenshots, local file paths, or existing workspace documents.
+
+Collect in small batches:
+
+1. Basic identity for applications: school, major, year, degree route, expected graduation.
+2. Academics: CGPA and scale, ranking if known, strong courses, transcript trend.
+3. Targets: degree type, regions, fields, preferred programs, career direction.
+4. Evidence: projects, FYP, research, internships, competitions, awards, portfolio/code/writing samples.
+5. Tests and documents: IELTS/TOEFL/other language status, GRE/GMAT, transcript, CV, SOP/PS drafts, program requirement pages.
+6. Constraints: budget, deadline pressure, location/visa preference, recommendation options.
+
+Do not ask everything at once unless the user asks for a full intake checklist. For a new case, ask the first five high-value questions and tell the user they can drag or paste documents instead of typing everything.
+
+## File And Document Input
+
+When the user drags in files or gives paths:
+
+1. List the files seen or named.
+2. Classify them: transcript, CV, SOP/PS, project/research report, certificate, language proof, program requirement, recommendation material, other.
+3. Extract only application-relevant facts.
+4. Mark confidence mentally while updating:
+   - `confirmed`: clearly present in the source.
+   - `user-stated`: stated by the user, not yet evidenced.
+   - `pending`: missing or unclear.
+   - `verify official`: external requirement needs official-page verification.
+5. Write stable facts into `application-profile.md`.
+6. Write target status, missing materials, deadlines, official checks, and next actions into `application-tracker.md`.
+
+Do not create a separate intake file by default. The two Markdown files are enough unless the user explicitly asks for an evidence index or audit log.
 
 ## Routing Table
 
 | User Need | Use |
 |---|---|
-| First setup, missing files, stale tracker, profile cleanup | `xmum-application-workspace-manager` |
+| First setup, missing files, initial information collection, stale tracker, profile cleanup | `xmum-application-workspace-manager` plus this advisor's collection workflow |
 | Competitiveness, GPA/profile diagnosis, hard/soft background, gaps | `xmum-background-evaluator` |
 | Region choice, school list, reach/match/safety, deposit/budget timing | `xmum-region-strategist` |
 | Transcript, completion letter, EMI proof, ranking proof, recommendation logistics, document timeline | `xmum-application-materials` |
@@ -50,13 +84,14 @@ The advisor is the front desk and case manager. Specialist skills do the deep wo
 When the request spans multiple rows, process in this order:
 
 1. Workspace state.
-2. Background diagnosis.
-3. Target/region strategy.
-4. Materials and timeline.
-5. CV.
-6. Statements and recommendations.
-7. Research/supervisor work.
-8. Tracker update and next actions.
+2. Information collection and profile/tracker update.
+3. Background diagnosis.
+4. Target/region strategy.
+5. Materials and timeline.
+6. CV.
+7. Statements and recommendations.
+8. Research/supervisor work.
+9. Tracker update and next actions.
 
 ## State Management Rules
 

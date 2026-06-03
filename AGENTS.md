@@ -23,6 +23,7 @@
 
 ## Workflow
 
+- For a new or thin case, collect information first from chat text, pasted notes, dragged files, screenshots, local file paths, or existing drafts, then write stable facts to `application-profile.md` and moving tasks/status to `application-tracker.md`.
 - Start substantial application work by summarizing the known profile in one or two lines and naming the missing facts that affect the decision.
 - For every meaningful decision, keep the tracker current: target program, fit/risk, material status, next action, owner, deadline, and official link.
 - For writing tasks, preserve the applicant's real experience and voice; use AI for structure, clarity, translation, and tightening only.
@@ -34,3 +35,4 @@
 - Put moving decisions, target lists, material states, deadlines, risks, and next actions in `application-tracker.md`.
 - After a major evaluation or draft, either update the relevant file if asked to maintain the workspace, or return a concise "Tracker update" block for review.
 - Use structured Markdown headings, bullet fields, and tables rather than free-form diary notes.
+- Do not create separate intake/index files by default; use only profile/tracker unless the user explicitly asks for an evidence log.

@@ -13,6 +13,8 @@ Use this skill to coordinate persistent application state across the XMUM applic
 - `application-profile.md` for stable applicant facts.
 - `application-tracker.md` for targets, decisions, materials, deadlines, risks, and next actions.
 
+The workspace starts with these two application state files. Do not create separate intake, evidence, or JSON files by default. The main advisor skill can collect information from chat text, pasted notes, dragged files, screenshots, local paths, and existing drafts, then write the useful facts into profile/tracker.
+
 ## File Roles
 
 - `AGENTS.md`: how Codex should behave in this application workspace.
@@ -29,7 +31,8 @@ Do not store secrets, passport details, full IDs, private referee contact detail
 2. If missing, create them from the plugin templates in `assets/templates/` when available. If templates are unavailable, create minimal Markdown files with the same section names.
 3. If the user has already given facts in the current thread, merge only stable facts into `application-profile.md`.
 4. Put moving items such as target status, deadlines, missing documents, and decisions into `application-tracker.md`.
-5. Tell the user which files were created or updated and what facts remain unknown.
+5. Tell the user they can provide information by typing, pasting notes, dragging documents/screenshots, or naming local file paths.
+6. Tell the user which files were created or updated and what facts remain unknown.
 
 ## Update Rules
 

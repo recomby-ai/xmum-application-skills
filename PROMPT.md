@@ -13,6 +13,7 @@
 7. 简历/CV 默认采用通用英文申请标准：不放照片，不写 pronouns，不写生日、婚姻、完整住址、身份证等无关隐私；使用 action verbs，尽量真实量化，按目标项目或岗位定制。
 8. 对跨多个申请环节的问题，先使用 `xmum-application-advisor` 做总控路由，再调用最相关的专门 skill；不要一次性把所有专门流程都展开。
 9. 默认不要维护并行 JSON 档案；如需自动化，可从 Markdown 生成 JSON 导出，并明确 JSON 是 derivative。
+10. 新 case 或信息不足时，先收集信息；支持用户直接输入、粘贴笔记、拖入文件/截图、给本地路径或已有草稿，然后把有用信息写入 `application-profile.md` 和 `application-tracker.md`。默认不单独创建 intake/index 文件。
 
 ## 1. 信息收集
 
