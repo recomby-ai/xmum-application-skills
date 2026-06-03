@@ -106,12 +106,16 @@ cp ~/plugins/xmum-application-advisor/assets/templates/application-tracker.md \
   ~/Documents/xmum-application-workspace/application-tracker.md
 ```
 
-Open Codex in that private folder. The workspace files then become the shared state for the application process.
+Open Codex in that private folder. The workspace files then become the shared state for the application process. For a new case, the main advisor first collects information from chat text, pasted notes, dragged files, screenshots, local file paths, or existing drafts, then writes the useful facts into `application-profile.md` and `application-tracker.md`.
 
 ### Example Prompts
 
 ```text
 Use xmum-application-advisor to continue my application plan from application-profile.md and application-tracker.md.
+```
+
+```text
+Use xmum-application-advisor to start a new case, collect my information first, and update application-profile.md and application-tracker.md.
 ```
 
 ```text
@@ -140,6 +144,8 @@ The plugin workflow is designed to coordinate with:
 
 Keep `application-profile.md` and `application-tracker.md` as the canonical files. Do not maintain parallel JSON files by default. If a machine-readable export is needed later, generate JSON from the Markdown and treat it as a derivative export rather than a second source of truth.
 
+No separate intake file is created by default. Initial information collection happens through the main advisor, and the results are written directly into the two canonical Markdown files. Create a separate evidence log only if the user explicitly asks for one.
+
 Generic templates are stored under:
 
 ```text
@@ -150,7 +156,7 @@ Do not commit private applicant details, passport data, full IDs, private emails
 
 ## Suggested Workflow
 
-1. Use `xmum-application-advisor` for normal ongoing work. It reads profile/tracker state and routes the task.
+1. Use `xmum-application-advisor` for normal ongoing work. It collects missing information first, reads/writes profile/tracker state, and routes the task.
 2. Use `xmum-application-workspace-manager` to create or refresh `AGENTS.md`, `application-profile.md`, and `application-tracker.md`.
 3. Use `xmum-background-evaluator` to understand the applicant's current position.
 4. Use `xmum-region-strategist` to build a realistic regional mix.
