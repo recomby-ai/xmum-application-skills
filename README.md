@@ -6,6 +6,7 @@ This repository focuses on practical application work: background diagnosis, sch
 
 ## Skills
 
+- `xmum-application-advisor`: main entrypoint and orchestrator that reads profile/tracker state, routes mixed application questions to the right specialist skills, and keeps next actions coherent.
 - `xmum-background-evaluator`: evaluate hard background, soft background, constraints, risk tier, and reach/match/safety strategy.
 - `xmum-application-materials`: prepare document checklists, timelines, official request emails, recommendation logistics, and submission trackers.
 - `xmum-statement-writer`: draft and review PS, SOP, motivation letters, CV bullets, and recommendation briefing notes.
@@ -42,7 +43,8 @@ python3 ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-githu
     skills/xmum-statement-writer \
     skills/xmum-research-advisor \
     skills/xmum-application-cv-builder \
-    skills/xmum-application-workspace-manager
+    skills/xmum-application-workspace-manager \
+    skills/xmum-application-advisor
 ```
 
 Restart Codex or start a new thread after installation so the new skills are visible.
@@ -109,6 +111,10 @@ Open Codex in that private folder. The workspace files then become the shared st
 ### Example Prompts
 
 ```text
+Use xmum-application-advisor to continue my application plan from application-profile.md and application-tracker.md.
+```
+
+```text
 Use xmum-application-workspace-manager to initialize my application workspace.
 ```
 
@@ -142,13 +148,14 @@ Do not commit private applicant details, passport data, full IDs, private emails
 
 ## Suggested Workflow
 
-1. Use `xmum-application-workspace-manager` to create or refresh `AGENTS.md`, `application-profile.md`, and `application-tracker.md`.
-2. Start with `xmum-background-evaluator` to understand the applicant's current position.
-3. Use `xmum-region-strategist` to build a realistic regional mix.
-4. Use `xmum-application-materials` to create the document tracker and timeline.
-5. Use `xmum-application-cv-builder` for English CV/resume drafting and revision.
-6. Use `xmum-statement-writer` for essays, CV bullets, and recommender notes.
-7. Use `xmum-research-advisor` if the path involves MPhil, PhD, research master's, supervisor matching, or research-heavy applications.
+1. Use `xmum-application-advisor` for normal ongoing work. It reads profile/tracker state and routes the task.
+2. Use `xmum-application-workspace-manager` to create or refresh `AGENTS.md`, `application-profile.md`, and `application-tracker.md`.
+3. Use `xmum-background-evaluator` to understand the applicant's current position.
+4. Use `xmum-region-strategist` to build a realistic regional mix.
+5. Use `xmum-application-materials` to create the document tracker and timeline.
+6. Use `xmum-application-cv-builder` for English CV/resume drafting and revision.
+7. Use `xmum-statement-writer` for essays, CV bullets, and recommender notes.
+8. Use `xmum-research-advisor` if the path involves MPhil, PhD, research master's, supervisor matching, or research-heavy applications.
 
 ## Accuracy
 
@@ -172,6 +179,8 @@ xmum-application-skills/
 ├── README.md
 ├── LICENSE
 └── skills/
+    ├── xmum-application-advisor/
+    │   └── SKILL.md
     ├── xmum-background-evaluator/
     │   └── SKILL.md
     ├── xmum-application-materials/

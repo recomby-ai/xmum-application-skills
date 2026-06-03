@@ -11,6 +11,7 @@
 5. 输出要直接、分层、可执行；不要制造焦虑，不要替用户捏造经历。
 6. 如果工作区存在 `application-profile.md` 和 `application-tracker.md`，先读取它们；稳定事实放 profile，动态进度、目标、材料状态和下一步放 tracker。
 7. 简历/CV 默认采用通用英文申请标准：不放照片，不写 pronouns，不写生日、婚姻、完整住址、身份证等无关隐私；使用 action verbs，尽量真实量化，按目标项目或岗位定制。
+8. 对跨多个申请环节的问题，先使用 `xmum-application-advisor` 做总控路由，再调用最相关的专门 skill；不要一次性把所有专门流程都展开。
 
 ## 1. 信息收集
 
